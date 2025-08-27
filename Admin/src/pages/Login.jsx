@@ -12,7 +12,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { useNavigate } from "react-router-dom";
 import axiosInstance from "../utils/axiosInstance";
 import { useAuth } from "../context/AuthContext";
-
+import { loginAdmin } from "../utils/api";
 // 🔹 Animation Variants
 const shakeVariant = {
   hidden: { x: 0 },
@@ -64,10 +64,7 @@ export default function Login() {
     setError("");
 
     try {
-      const res = await axiosInstance.post("/admin-routes/login", {
-        username,
-        password,
-      });
+      const res = await loginAdmin({username, password});
 
       login({
         username: res.data.admin.username,
